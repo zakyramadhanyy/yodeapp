@@ -90,6 +90,12 @@ svg.i-s{width:16px;height:16px} svg.i-m{width:19px;height:19px} svg.i-l{width:26
 .cp{background:var(--sand);border-radius:var(--r-chip);padding:12px 4px 12px;text-align:center;min-height:68px;display:block;width:100%;transition:background .15s}
 .cp small{display:block;font-size:12px;line-height:1.25;color:var(--ink-7)} .cp b{display:block;font-size:15px;font-weight:600;line-height:1.35}
 .cp:hover{background:#D0DCEA} .cp.on{background:var(--lime);color:#fff} .cp.on small{color:#fff}
+/* Ringkasan di Home: pintasan, bukan tab, jadi tanpa blok terisi */
+.cps{gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.cps .cp{display:flex;flex-direction:column-reverse;justify-content:center;gap:2px;padding:12px 4px;min-height:76px;background:none;border-radius:0;color:var(--ink)}
+.cps .cp+.cp{box-shadow:inset 1px 0 0 var(--line)} .cps .cp:hover,.cps .cp:active{background:var(--sand)} .cps .cp:focus-visible{outline-offset:-3px}
+.cps .cp b{font-size:22px;line-height:28px;font-weight:700} .cps .cp small{color:var(--mut)}
+.cps .cp.on b{color:var(--lime-2)} .cps .cp.nol b{color:var(--mut);font-weight:500}
 
 /* Kartu putih */
 .cd{background:var(--card);border-radius:var(--r-card);padding:16px;display:block}
@@ -224,6 +230,8 @@ details.more{background:#fff;border-radius:var(--r-chip);padding:0 16px;margin-t
 .flt .srch svg{position:absolute;left:16px;top:50%;margin-top:-11px;color:var(--mut);pointer-events:none} .flt .srch .in{padding-left:48px;border-radius:var(--pill);border-color:var(--line)}
 .flt .fd{margin-top:0;min-width:0} .flt .fd>label{font-size:12px;color:var(--mut);margin-bottom:4px} .flt .in{min-height:48px;font-size:14px;border-color:var(--line)} .flt input[type=date]{padding-right:8px}
 .sec .tx{min-height:44px;font-size:12px}
+.flt .fd:only-child{grid-column:1/-1;flex:1 1 100%}
+.flt .fd:only-child .in{width:100%}
 </style>
 </head>
 <body>
@@ -404,7 +412,6 @@ function guard() {
   if (S.uid && !bebas(r)) {
     const st = att().st;
     if (st === 'belum') { r = 'absen/masuk'; toast('Absen masuk dulu untuk membuka fitur ini.'); }
-    else if (st === 'pulang' && r !== HOME[S.role]) r = 'absen/tutup';
   }
   if (r !== cur()) { stack[Math.max(0, stack.length - 1)] = r; sync(); }
 }
@@ -432,7 +439,7 @@ const scr = (html, o) => { o = o || {}; return `<main class="scr ${o.nav ? 'has-
 const offline = () => S.sim.offline ? `<div class="nt off" style="margin-bottom:12px">${ic('wifi-slash')}<div class="g"><b>Tanpa sinyal</b>Data disimpan di HP ini dan dikirim saat online.</div></div>` : '';
 const seg = (key, items, def) => `<div class="seg" role="group" aria-label="Filter">${items.map(x => `<button data-a="fil" data-v="${key}=${esc(x[0])}" aria-pressed="${String(fil(key, def)) === String(x[0])}">${x[1]}</button>`).join('')}</div>`;
 const cps = (key, items, def) => `<div class="cps" role="group" aria-label="Filter">${items.map(x => `<button class="cp ${fil(key, def) === x[0] ? 'on' : ''}" data-a="fil" data-v="${key}=${esc(x[0])}" aria-pressed="${fil(key, def) === x[0]}"><small>${x[1]}</small><b class="num">${x[2]}</b></button>`).join('')}</div>`;
-const cpl = items => `<div class="cps">${items.map(x => `<a class="cp ${x[4] ? 'on' : ''}" href="#${x[0]}" ${x[3] ? `data-a="filgo" data-v="${x[3]}"` : ''}><small>${x[1]}</small><b class="num">${x[2]}</b></a>`).join('')}</div>`;
+const cpl = items => `<div class="cps">${items.map(x => `<a class="cp ${x[4] ? 'on' : ''} ${x[2] ? '' : 'nol'}" href="#${x[0]}" ${x[3] ? `data-a="filgo" data-v="${x[3]}"` : ''}><small>${x[1]}</small><b class="num">${x[2]}</b></a>`).join('')}</div>`;
 const sec = (t, link) => `<div class="sec"><h2>${t}</h2>${link ? `<a href="#${link[0]}" ${link[2] ? `data-a="filgo" data-v="${link[2]}"` : ''}>${link[1]}</a>` : ''}</div>`;
 const row = (href, icon, b, s, r, c) => `<${href ? `a href="#${href}"` : 'div'} class="rw">${icon ? tile(icon, c) : ''}<span class="g"><b>${b}</b><small>${s}</small></span>${r ? `<span class="r">${r}</span>` : ''}${href && !r ? ic('caret-right', 'i-m') : ''}</${href ? 'a' : 'div'}>`;
 const lime = (href, icon, b, s, v) => `<a class="lm" href="#${href}" ${v ? `data-a="filgo" data-v="${v}"` : ''}><span class="ci">${ic(icon, 'i-l')}</span><span class="g"><b>${b}</b><small>${s}</small></span><span class="ar">${ic('arrow-right')}</span></a>`;
@@ -605,7 +612,6 @@ V['absen/selesai'] = () => {
   const n = S.role === 'cs' ? S.tugas.filter(t => t.staff === S.uid && t.sent && t.sent.d === TODAY).length + ' tugas' : '';
   return hasil('m-senang', 'Absen pulang tercatat', p ? 'Supervisor sudah diberi tahu dan akan mengonfirmasi jam pulangmu.' : 'Terima kasih untuk hari ini.', `<div class="cd">${kv([['Jam masuk', jam(a.masuk)], ['Jam pulang', p ? 'Menunggu konfirmasi' : jam(a.pulang)], ['Lama kerja', p ? 'Menunggu konfirmasi' : lama(a.pulang - a.masuk)], ['Tugas dikirim hari ini', n], ['Alasan', esc(a.why)]])}</div>`, `<button class="bt" data-a="home">Kembali ke Beranda</button>`);
 };
-V['absen/tutup'] = () => hasil('m-bingung', 'Shift kamu sudah selesai', 'Fitur kerja terbuka lagi setelah absen masuk di shift berikutnya.', '', `<button class="bt" data-a="home">Kembali ke Beranda</button>`);
 SH.awal = () => sheet('Pulang sebelum shift selesai?', `<p class="lead">Sisa shift ${lama(shiftNow()[2] - now())}. Isi alasannya dulu.</p>${area('awal', 'why', 'Alasan pulang awal')}`, `<button class="bt" data-a="awal">Lanjut absen pulang</button><button class="bt s" data-a="tutup">Batal</button>`);
 Object.assign(A, {
   pulang: () => { const s = shiftNow(); if (now() < s[2]) open('awal'); else go(pulangKe()); },
@@ -699,13 +705,13 @@ function kartuTugas(t, href, cta, note) {
 }
 const barisTugas = (t, to) => row((to || 'cs/tugas/') + t.id, 'broom', esc(t.name), `${t.floor} &bull; ${t.sent ? t.sent.d + ', ' + t.sent.t : jadwal(t)}`, pill(t.status));
 V['cs/home'] = () => {
-  const l = hariIni(), jl = l.find(t => t.status === 'jalan'), nx = jl || l[0], fx = perbaiki(), plg = att().st === 'pulang', n = s => ku().filter(t => t.status === s).length;
+  const l = hariIni(), jl = l.find(t => t.status === 'jalan'), nx = jl || l[0], fx = perbaiki(), n = s => ku().filter(t => t.status === s).length;
   const ss = S.sos.filter(x => x.staff === S.uid && /belum|jalan/.test(x.status));
-  return scr(kepala() + offline() + kartuShift() + `<div class="mt">${plg ? '' : cpl([['cs/daftar', 'Belum', l.length, 'csd=hari', 1], ['cs/riwayat', 'Dicek', n('cek'), 'rs=cek&rd=semua'], ['cs/riwayat', 'Disetujui', n('setuju'), 'rs=setuju&rd=semua'], ['cs/daftar', 'Perbaiki', fx.length, 'csd=fix']])}</div>
+  return scr(kepala() + offline() + kartuShift() + `<div class="mt">${cpl([['cs/daftar', 'Belum', l.length, 'csd=hari', 1], ['cs/riwayat', 'Dicek', n('cek'), 'rs=cek&rd=semua'], ['cs/riwayat', 'Disetujui', n('setuju'), 'rs=setuju&rd=semua'], ['cs/daftar', 'Perbaiki', fx.length, 'csd=fix']])}</div>
   ${ss.length ? `<a class="nt bad mt" href="#cs/sosd/${ss[0].id}">${ic('siren')}<span class="g"><b>SOS: ${ss[0].kind}</b>${ss[0].bld}, ${ss[0].room}</span>${ic('caret-right', 'i-m')}</a>` : ''}
-  ${plg ? '' : sec(jl ? 'Lanjutkan tugas' : 'Tugas berikutnya', l.length ? ['cs/daftar', 'Lihat semua', 'csd=hari'] : null) + (nx ? kartuTugas(nx, jl ? lanjutKe(nx) : 'cs/tugas/' + nx.id, jl ? 'Lanjutkan' : 'Buka tugas') : empty('Semua tugas hari ini selesai', 'Tugas baru akan muncul lewat notifikasi.', 'm-daftar'))}
-  ${plg ? '' : `<div class="mt">${lime('cs/waste', 'trash', 'Waste In', 'Ajukan dan pantau limbah')}</div>`}
-  ${fx.length && !plg ? sec('Perlu diperbaiki') + `<div class="stk">${fx.map(t => row('cs/tugas/' + t.id, 'broom', esc(t.name), `${t.rej.flags.length} foto ditandai ${esc(t.rej.by)}`, pill('tolak'))).join('')}</div>` : ''}`, { nav: 1 });
+  ${sec(jl ? 'Lanjutkan tugas' : 'Tugas berikutnya', l.length ? ['cs/daftar', 'Lihat semua', 'csd=hari'] : null) + (nx ? kartuTugas(nx, jl ? lanjutKe(nx) : 'cs/tugas/' + nx.id, jl ? 'Lanjutkan' : 'Buka tugas') : empty('Semua tugas hari ini selesai', 'Tugas baru akan muncul lewat notifikasi.', 'm-daftar'))}
+  <div class="mt">${lime('cs/waste', 'trash', 'Waste In', 'Ajukan dan pantau limbah')}</div>
+  ${fx.length ? sec('Perlu diperbaiki') + `<div class="stk">${fx.map(t => row('cs/tugas/' + t.id, 'broom', esc(t.name), `${t.rej.flags.length} foto ditandai ${esc(t.rej.by)}`, pill('tolak'))).join('')}</div>` : ''}`, { nav: 1 });
 };
 V['cs/daftar'] = () => {
   const f = fil('csd', 'hari'), a = hariIni(), b = perbaiki(), l = f === 'hari' ? a : b, nanti = ku().filter(t => t.status === 'belum' && t.day !== TODAY);
@@ -783,10 +789,10 @@ Object.assign(A, {
 const harian = (key, days, l, get, def = 'semua') => `<div class="cps" role="group" aria-label="Tanggal">${[['semua', 'Semua', l.length]].concat(days.map(d => [d, d, l.filter(x => get(x) === d).length])).map(x => `<button class="cp ${fil(key, def) === x[0] ? 'on' : ''}" data-a="fil" data-v="${key}=${x[0]}" aria-pressed="${fil(key, def) === x[0]}"><small>${x[1]}</small><b class="num">${x[2]}</b></button>`).join('')}</div>`;
 const HR = [TODAY, '16 Des', '15 Des'];
 V['cs/riwayat'] = () => {
-  const s = fil('rs', 'semua'), d = fil('rd', 'semua'), all = ku().filter(t => t.sent && (s === 'semua' || t.status === s)), l = all.filter(t => d === 'semua' || t.sent.d === d);
-  return scr(tab('Riwayat') + harian('rd', HR, all, t => t.sent.d) + `<div class="mt">${seg('rs', [['semua', 'Semua'], ['cek', 'Dicek'], ['setuju', 'Disetujui'], ['tolak', 'Perbaiki']], 'semua')}</div>` + sec(l.length + ' tugas') + `<div class="stk">${l.length ? l.map(t => barisTugas(t)).join('') : empty('Tidak ada tugas di pilihan ini', 'Coba tanggal atau status lain.', '', `<button class="mini" data-a="riwayat0">Tampilkan semua</button>`)}</div>`, { nav: 1 });
+  const s = fil('rs', 'semua'), f = D('crf'), all = ku().filter(t => t.sent && (s === 'semua' || t.status === s)), l = all.filter(t => !f.tgl || isoHari(t.sent.d) === f.tgl);
+  return scr(tab('Riwayat') + `<div class="flt"><div class="fd"><label for="crf-tgl">Tanggal</label><input class="in" type="date" id="crf-tgl" data-f="crf.tgl" data-live value="${esc(f.tgl)}"></div></div><div class="mt">${seg('rs', [['semua', 'Semua'], ['cek', 'Dicek'], ['setuju', 'Disetujui'], ['tolak', 'Perbaiki']], 'semua')}</div>` + `<div class="sec"><h2>${l.length} tugas</h2>${f.tgl || s !== 'semua' ? '<button class="tx" data-a="riwayat0">Hapus filter</button>' : ''}</div>` + `<div class="stk">${l.length ? l.map(t => barisTugas(t)).join('') : empty('Tidak ada tugas di pilihan ini', 'Coba tanggal atau status lain.', '', `<button class="mini" data-a="riwayat0">Tampilkan semua</button>`)}</div>`, { nav: 1 });
 };
-A.riwayat0 = () => { S.f.rs = S.f.rd = S.f.sr = S.f.sd = 'semua'; S.D.rf = {}; render(); };
+A.riwayat0 = () => { S.f.rs = S.f.rd = S.f.sr = S.f.sd = 'semua'; S.D.rf = {}; S.D.crf = {}; render(); };
 
 /* SOS di CS */
 const O = id => by(S.sos, id);
