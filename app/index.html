@@ -79,6 +79,8 @@ svg.i-s{width:16px;height:16px} svg.i-m{width:19px;height:19px} svg.i-l{width:26
 .dk .tri{color:var(--accent)}
 .dk .go{min-height:48px;border-radius:var(--pill);background:rgba(255,255,255,.2);padding:0 16px;display:flex;align-items:center;font-weight:600;font-size:14px;color:#fff;flex:none;text-align:center}
 .dk .go:hover{background:rgba(255,255,255,.3)} .dk .go.hot{background:var(--lime);color:#fff}
+.sf .fc-t h2{font-size:15px;font-weight:600;line-height:1.3} .sf .fc-b{gap:10px} .sf .fc-b>span{font-size:12px;color:var(--mut)} .sf .fc-b b{color:var(--ink);font-weight:600}
+.sf .mini{flex:none;border:0;cursor:pointer;min-height:44px;white-space:nowrap} .sf .mini.soft{background:var(--sand);color:var(--green)} .sf .mini.soft:hover{background:#D0DCEA} .sf .mini.hot{background:var(--lime);color:#fff}
 .steps{display:grid;grid-auto-flow:column;gap:8px;margin-top:12px} .steps i{height:5px;border-radius:3px;background:rgba(255,255,255,.28)} .steps i.on{background:var(--accent)}
 
 /* Pilihan segmen dan kotak angka */
@@ -90,12 +92,12 @@ svg.i-s{width:16px;height:16px} svg.i-m{width:19px;height:19px} svg.i-l{width:26
 .cp{background:var(--sand);border-radius:var(--r-chip);padding:12px 4px 12px;text-align:center;min-height:68px;display:block;width:100%;transition:background .15s}
 .cp small{display:block;font-size:12px;line-height:1.25;color:var(--ink-7)} .cp b{display:block;font-size:15px;font-weight:600;line-height:1.35}
 .cp:hover{background:#D0DCEA} .cp.on{background:var(--lime);color:#fff} .cp.on small{color:#fff}
-/* Ringkasan di Home: pintasan, bukan tab, jadi tanpa blok terisi */
-.cps{gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
-.cps .cp{display:flex;flex-direction:column-reverse;justify-content:center;gap:2px;padding:12px 4px;min-height:76px;background:none;border-radius:0;color:var(--ink)}
-.cps .cp+.cp{box-shadow:inset 1px 0 0 var(--line)} .cps .cp:hover,.cps .cp:active{background:var(--sand)} .cps .cp:focus-visible{outline-offset:-3px}
-.cps .cp b{font-size:22px;line-height:28px;font-weight:700} .cps .cp small{color:var(--mut)}
-.cps .cp.on b{color:var(--lime-2)} .cps .cp.nol b{color:var(--mut);font-weight:500}
+/* Ringkasan di Home: pintasan, bukan tab. Ukuran huruf mengikuti kartu lain (judul 15, keterangan 12) */
+.cps{gap:0;background:var(--card);border-radius:var(--r-card);padding:4px}
+.cps .cp{display:flex;flex-direction:column-reverse;justify-content:center;padding:8px 4px;min-height:56px;background:none;border-radius:var(--r-tile);color:var(--ink)}
+.cps .cp:hover,.cps .cp:active{background:var(--bg)} .cps .cp:focus-visible{outline-offset:-3px}
+.cps .cp b{font-size:15px;line-height:20px;font-weight:600} .cps .cp small{font-size:12px;line-height:16px;color:var(--mut)}
+.cps .cp.nol b{color:var(--mut)}
 
 /* Kartu putih */
 .cd{background:var(--card);border-radius:var(--r-card);padding:16px;display:block}
@@ -191,11 +193,13 @@ details.more{background:#fff;border-radius:var(--r-chip);padding:0 16px;margin-t
 .fc-t+.fc-b{margin-top:12px}
 
 .cam-s{text-align:center;font-size:12px;color:#D0DCEA;margin-top:4px}
-.face{width:230px;height:300px;border-radius:50%;border:5px solid var(--accent);display:grid;place-items:center;color:rgba(255,255,255,.3)} .face svg.i{width:130px;height:130px} .face.ok{border-color:#fff;color:rgba(255,255,255,.7)}
-.cam-b{text-align:center;margin-bottom:16px} .cam-b b{font-size:15px;font-weight:600;display:block} .cam-b p{color:#D0DCEA;font-size:14px;margin-top:4px}
-.cam-d{color:#FFB4A8;margin:0 auto 12px;display:block}
+.face{width:250px;height:324px;border-radius:50%;border:3px solid var(--accent);display:grid;place-items:end center;overflow:hidden;background:rgba(255,255,255,.04)} .face.ok{border-color:#fff}
+.pandu{width:100%;height:92%;fill:none;stroke:rgba(255,255,255,.28);stroke-width:2;stroke-linecap:round;stroke-dasharray:5 7}
+.cam-loc{align-self:center;display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:6px 14px;border-radius:var(--pill);background:rgba(255,255,255,.1);color:#fff;font-size:12px}
+.cam-b{text-align:center;font-size:15px;font-weight:600;margin-bottom:20px}
+.rana{align-self:center;width:76px;height:76px;padding:5px;border-radius:50%;border:3px solid #fff;background:none;flex:none;cursor:pointer} .rana span{display:block;width:100%;height:100%;border-radius:50%;background:#fff;transition:transform .12s} .rana:active span{transform:scale(.9)} .rana:disabled{opacity:.45}
+.cam-d{color:#FFB4A8;margin:16px auto 0;display:inline-flex;align-self:center;align-items:center;gap:6px;text-decoration:none}
 .bt.lime{background:var(--lime)} .bt.lime:hover{background:var(--lime-2)} .cam .bt.lime:disabled{background:var(--lime);color:#fff;opacity:.7}
-.cam-b{min-height:72px}
 
 /* Masuk */
 .lgn{background:#fff;display:flex;flex-direction:column;padding-bottom:40px}
@@ -552,7 +556,6 @@ V['auth/login'] = () => scr(`<div class="lg-c"><img class="logo" src="@@logo@@" 
   <button class="bt" data-a="login">Masuk</button>
   <div class="demo">Akun contoh prototipe:${Object.keys(USERS).map(u => `<button data-a="akun" data-v="${u}">${u}, ${ROLE[USERS[u].roles[0]]}</button>`).join('')}</div></div>`,
   { cls: 'lgn' });
-V['auth/muat'] = () => scr(`<div class="load" role="status"><span class="spin"></span><h1 tabindex="-1" style="font-size:15px;font-weight:600">Memeriksa akun</h1></div>`);
 V['auth/lupa'] = () => scr(hd('Lupa password') + `<p class="lead">Isi Employee ID atau email yang terdaftar. Tautan untuk membuat password baru dikirim ke email itu.</p>${inp('lupa', 'id', 'Employee ID atau email')}`, { foot: `<button class="bt" data-a="lupa">Kirim tautan</button>` });
 V['auth/terkirim'] = () => hasil('m-senang', 'Tautan terkirim', 'Buka email yang terdaftar, lalu ketuk tautannya untuk membuat password baru.', '', `<a class="bt" href="#auth/baru">Buka tautan di email</a><a class="bt s" href="#auth/login">Kembali ke halaman masuk</a>`, { foot2: 1 });
 V['auth/baru'] = () => scr(hd('Password baru') + `<p class="lead">Pakai minimal 8 karakter, campuran huruf dan angka.</p>${pwf('baru', 'a', 'Password baru')}${pwf('baru', 'b', 'Ulangi password baru')}`, { foot: `<button class="bt" data-a="pwbaru">Simpan password</button>` });
@@ -564,8 +567,7 @@ Object.assign(A, {
   login: () => {
     if (!cek('login', { id: 'Isi Employee ID.', p: 'Isi password.' })) return;
     const u = D('login').id.trim().toUpperCase(), p = D('login').p;
-    go('auth/muat');
-    setTimeout(() => { if (cur() !== 'auth/muat') return; if (USERS[u] && p === PASS) masukSebagai(u); else { stack.pop(); S.E = { 'login.x': 1 }; sync(); render(); } }, 900);
+    if (USERS[u] && p === PASS) masukSebagai(u); else { S.E = { 'login.x': 1 }; render(); }
   },
   akun: v => { S.uid = null; S.toast = null; S.D.login = { id: v, p: PASS }; go('auth/login', { reset: true }); },
   keluar: () => open('keluar'),
@@ -586,25 +588,33 @@ function tugasSisa() {
 }
 const pulangKe = () => S.sim.waktu === 'lupa' ? 'absen/lupa' : tugasSisa().length ? 'absen/sisa' : 'absen/pulang';
 function kartuShift() {
-  const a = att(), s = shiftNow(), n = now(), head = `Shift ${s[0]}`, span = `${jam(s[1])}-${jam(s[2])}`;
-  if (a.st === 'pulang') return `<section class="dk"><div class="g"><h2>${head} selesai</h2><p class="num">${jam(a.masuk)} - ${a.susulan && a.konf == null ? 'menunggu konfirmasi SPV' : jam(a.konf == null ? a.pulang : a.konf)}</p></div>${ic('check-circle', 'i-l tri')}</section>`;
-  const usai = n >= s[2];
-  return `<section class="dk"><div class="g"><h2 class="num">${head} ${ic('caret-right', 'i-s tri')} ${span}</h2><p class="num">Masuk ${jam(a.masuk)} &bull; ${usai ? (S.sim.waktu === 'lupa' ? 'Lupa absen pulang' : 'Shift selesai') : 'Sisa ' + lama(s[2] - n)}</p></div><button class="go ${usai ? 'hot' : ''}" data-a="pulang" aria-label="Absen pulang">Pulang</button></section>`;
+  const a = att(), s = shiftNow(), n = now(), head = `Shift ${s[0]}`;
+  const kartu = (sub, label, kelas, ikon, kiri, tombol) => `<section class="cd sf"><div class="fc-t">${tile('clock')}<div class="g"><h2>${head}</h2><small class="sch num">${sub}</small></div><span class="pl ${kelas}">${ic(ikon)}${label}</span></div><div class="fc-b"><span class="num">${kiri}</span>${tombol || ''}</div></section>`;
+  if (a.st === 'pulang') {
+    const keluar = a.susulan && a.konf == null ? 'menunggu konfirmasi SPV' : jam(a.konf == null ? a.pulang : a.konf);
+    return kartu('Absen pulang tercatat', 'Selesai', 'ok', 'check-circle', `Masuk <b>${jam(a.masuk)}</b> &bull; Pulang <b>${keluar}</b>`);
+  }
+  const usai = n >= s[2], lupa = usai && S.sim.waktu === 'lupa';
+  const sub = lupa ? 'Lupa absen pulang' : usai ? 'Shift selesai' : 'Sisa ' + lama(s[2] - n);
+  return kartu(sub, lupa ? 'Belum pulang' : 'Hadir', lupa ? 'wait' : 'ok', lupa ? 'warning' : 'check-circle', `Masuk <b>${jam(a.masuk)}</b> &bull; Pulang <b>${jam(s[2])}</b>`, `<button class="mini ${usai ? 'hot' : 'soft'}" data-a="pulang">Absen pulang</button>`);
 }
+const PANDU = '<svg class="pandu" viewBox="0 0 200 260" aria-hidden="true"><ellipse cx="100" cy="108" rx="56" ry="72"/><path d="M14 260c4-42 34-58 62-64v-20M186 260c-4-42-34-58-62-64v-20"/></svg>';
 function layarSelfie(mode) {
   const ok = S.memuat;
   return scr(hd('Absen ' + mode, '', mode === 'masuk' ? 'keluar' : '') + offline() +
-    `<p class="cam-s">${garisShift()} &bull; ${esc(me().bld)}, Lantai 1, Lobby</p>
-    <div class="box"><div class="face ${ok ? 'ok' : ''}" role="img" aria-label="Posisikan wajah di dalam bingkai">${ic('user-circle')}</div></div>
-    <div class="cam-b"><b>${ok ? 'Memeriksa lokasi...' : 'Posisikan wajah di dalam bingkai'}</b><p>${ok ? 'Selfie sudah diambil. Tunggu sebentar.' : 'Wajah terlihat jelas, tanpa masker. Lokasi dicek radius ' + RADIUS + ' m.'}</p></div>
-    ${mode === 'masuk' ? `<button class="tx cam-d" data-a="sheet" data-v="darurat">Ada keadaan darurat? Lapor di sini</button>` : ''}
-    <button class="bt lime" data-a="absen" data-v="${mode}" ${ok ? 'disabled' : ''}>${ic('camera')}Absen ${mode}</button>`, { cls: 'cam', lt: 1 });
+    `<p class="cam-loc">${ic('map-pin', 'i-s')}<span>${esc(me().bld)}, Lobby</span></p>
+    <div class="box"><div class="face ${ok ? 'ok' : ''}" role="img" aria-label="Posisikan wajah di dalam bingkai">${PANDU}</div></div>
+    <p class="cam-b" role="status">${ok ? 'Memeriksa lokasi...' : 'Posisikan wajah di dalam bingkai'}</p>
+    <button class="rana" data-a="absen" data-v="${mode}" aria-label="Absen ${mode}" ${ok ? 'disabled' : ''}><span></span></button>
+    ${mode === 'masuk' ? `<button class="tx cam-d" data-a="sheet" data-v="darurat">${ic('siren', 'i-s')}Lapor darurat</button>` : ''}`, { cls: 'cam', lt: 1 });
 }
 V['absen/masuk'] = () => att().st === 'belum' ? layarSelfie('masuk') : (S._r = 1, hasil('', 'Kamu sudah absen masuk', garisShift(), '', `<button class="bt" data-a="home">Buka Beranda</button>`));
 V['absen/pulang'] = () => layarSelfie('pulang');
-SH.absenok = () => dialog('m-jempol', 'Absen masuk tercatat', (S.sim.offline ? 'Tersimpan di HP ini dan dikirim saat online.' : 'Selamat bekerja, ' + esc(me().name.split(' ')[0]) + '.') + `<span class="num" style="display:block;margin-top:12px;color:var(--mut)">${jam(att().masuk)} &bull; ${garisShift()}</span>`, `<button class="bt" data-a="tutup">Mulai bekerja</button>`);
+SH.absenok = () => dialog('m-jempol', 'Absen masuk tercatat', (S.sim.offline ? 'Tersimpan di HP ini dan dikirim saat online.' : 'Selamat bekerja, ' + esc(me().name.split(' ')[0]) + '.'), `<button class="bt" data-a="tutup">Mulai bekerja</button>`);
 V['absen/gagal'] = m => hasil('m-tegur', 'Kamu di luar area kerja', 'Mendekat ke lobby, lalu coba lagi.', `<div class="cd">${kv([['Jarak kamu', '<b class="num">450 m</b>'], ['Radius absen', RADIUS + ' m'], ['Lokasi absen', lokasiAbsen()]])}</div>`, `<button class="bt" data-a="absen" data-v="${m}">Coba lagi</button><button class="bt s" data-a="back">Kembali</button>`, { foot2: 1 });
 V['absen/gps'] = m => hasil('m-bingung', 'Sinyal GPS lemah', 'Pindah ke tempat terbuka, lalu coba lagi.', `<div class="cd">${kv([['Akurasi lokasi', '<b class="num">120 m</b>'], ['Lokasi absen', lokasiAbsen()]])}</div>`, `<button class="bt" data-a="absen" data-v="${m}">Coba lagi</button><button class="bt s" data-a="back">Kembali</button>`, { foot2: 1 });
+V['absen/fake'] = m => hasil('m-tegur', 'Lokasi palsu terdeteksi', 'Matikan aplikasi pengubah lokasi (fake GPS), lalu coba lagi.', `<div class="cd">${kv([['Status absen', 'Belum tercatat'], ['Lokasi absen', lokasiAbsen()]])}</div>`, `<button class="bt" data-a="absen" data-v="${m}">Coba lagi</button><button class="bt s" data-a="back">Kembali</button>`, { foot2: 1 });
+V['absen/wajah'] = () => hasil('m-bingung', 'Wajah tidak cocok', 'Lepas masker atau kacamata gelap, cari tempat terang, lalu foto ulang.', `<div class="cd">${kv([['Status absen', 'Belum tercatat'], ['Lokasi absen', lokasiAbsen()]])}</div>`, `<button class="bt" data-a="back">Foto ulang</button>`);
 V['absen/sisa'] = () => scr(hd('Absen pulang') + `<div class="nt">${ic('warning')}<div class="g"><b>${tugasSisa().length} tugas belum selesai</b>Selesaikan dulu, atau tetap absen pulang.</div></div><div class="stk mt">${tugasSisa().map(t => row(t[0], t[1], esc(t[2]), esc(t[3]))).join('')}</div>`, { foot: `<button class="bt" data-a="home">Kembali bekerja</button><a class="bt s" href="#absen/pulang">Tetap absen pulang</a>`, foot2: 1 });
 V['absen/lupa'] = () => scr(hd('Lupa absen pulang') + `<div class="nt bad">${ic('clock')}<div class="g"><b>Shift berakhir pukul ${jam(shiftNow()[2])}</b>Kirim absen susulan. Supervisor akan mengonfirmasi jam pulangmu.</div></div>${area('lupaabs', 'why', 'Alasan', { ph: 'Contoh: HP mati saat selesai bekerja' })}`, { foot: `<button class="bt" data-a="lupaabs">Lanjut absen pulang</button>` });
 V['absen/selesai'] = () => {
@@ -619,12 +629,12 @@ Object.assign(A, {
   lupaabs: () => { if (cek('lupaabs', { why: 'Isi alasannya.' })) { att().why = D('lupaabs').why.trim(); go('absen/pulang'); } },
   absen: v => {
     if (S.memuat) return;
-    if (/^absen\/(gagal|gps)/.test(cur())) { stack.pop(); if (!/^absen\/(masuk|pulang)/.test(cur())) stack.push('absen/' + v); sync(); }
+    if (/^absen\/(gagal|gps|fake)/.test(cur())) { stack.pop(); if (!/^absen\/(masuk|pulang)/.test(cur())) stack.push('absen/' + v); sync(); }
     S.memuat = true; render();
     setTimeout(() => {
       S.memuat = false;
       if (cur() !== 'absen/' + v) return;
-      if (S.sim.lokasi !== 'ok') return go('absen/' + (S.sim.lokasi === 'gps' ? 'gps' : 'gagal') + '/' + v);
+      if (S.sim.lokasi !== 'ok') return go('absen/' + (S.sim.lokasi === 'radius' ? 'gagal' : S.sim.lokasi) + '/' + v);
       const a = att(), n = now();
       if (v === 'masuk') { Object.assign(a, { st: 'masuk', masuk: n }); S.sim.waktu = 'tengah'; antre(); }
       else {
@@ -1186,7 +1196,7 @@ function panel() {
   el.innerHTML = `<h1>Prototipe Ecoclean v5</h1><p>Semua nama, angka, dan foto adalah data contoh.</p>
   <h2>Akun contoh</h2>${Object.keys(USERS).map(u => `<button class="acc ${S.uid === u ? 'on' : ''}" data-a="akun" data-v="${u}"><span>${ROLE[USERS[u].roles[0]]}</span><small>${u}</small></button>`).join('')}<p>Password: ${PASS}. Data tetap sama saat pindah akun, jadi serah terima antar role bisa dicoba.</p>
   <h2>Kejadian</h2><button class="acc" data-a="tugasbaru"><span>Kirim tugas baru ke CS001</span></button><button class="acc" data-a="adm" data-v="1"><span>Admin setujui Waste Out</span></button><button class="acc" data-a="adm" data-v=""><span>Admin tolak Waste Out</span></button>
-  <h2>Simulasi kondisi</h2>${pilihSim('waktu', 'Waktu', [['tengah', 'Di tengah shift'], ['selesai', 'Shift baru selesai'], ['lewat', '2 jam setelah shift'], ['lupa', 'Lupa absen pulang']])}${pilihSim('shift', 'Shift', SHF)}${pilihSim('lokasi', 'Lokasi saat absen', [['ok', 'Di dalam radius'], ['radius', 'Di luar radius'], ['gps', 'GPS lemah']])}${pilihSim('scan', 'Scan', [['ok', 'Berhasil'], ['salah', 'Ruangan salah atau QR gagal'], ['izin', 'Izin kamera ditolak']])}${pilihSim('offline', 'Sinyal', [['false', 'Online'], ['true', 'Tanpa sinyal']])}
+  <h2>Simulasi kondisi</h2>${pilihSim('waktu', 'Waktu', [['tengah', 'Di tengah shift'], ['selesai', 'Shift baru selesai'], ['lewat', '2 jam setelah shift'], ['lupa', 'Lupa absen pulang']])}${pilihSim('shift', 'Shift', SHF)}${pilihSim('lokasi', 'Lokasi saat absen', [['ok', 'Di dalam radius'], ['radius', 'Di luar radius'], ['gps', 'GPS lemah'], ['fake', 'Fake GPS terdeteksi'], ['wajah', 'Wajah tidak cocok']])}${pilihSim('scan', 'Scan', [['ok', 'Berhasil'], ['salah', 'Ruangan salah atau QR gagal'], ['izin', 'Izin kamera ditolak']])}${pilihSim('offline', 'Sinyal', [['false', 'Online'], ['true', 'Tanpa sinyal']])}
   <h2>Lompat ke layar</h2><label class="vh" for="lompat">Layar</label><select id="lompat" data-c="lompat"><option value="">Pilih layar</option>${Object.keys(LOMPAT).map(g => `<optgroup label="${g}">${LOMPAT[g].map(x => `<option value="${x[0]}" ${cur() === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</optgroup>`).join('')}</select><p>Melompat otomatis masuk dan absen sebagai role itu.</p>`;
   el.scrollTop = y; const e = f && el.querySelector(f); if (e) e.focus({ preventScroll: true });
 }
